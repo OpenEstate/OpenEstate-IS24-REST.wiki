@@ -74,4 +74,4 @@ In order to use [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-
 Happy coding
 ------------
 
-From now on you can use *OpenEstate-IS24-REST* within your application. Have a look at the [[usage page|Usage]] for some example code.
+From now on you can use *OpenEstate-IS24-REST* within your application. Have a look at the [[usage page|Usage-in-General]] for some example code.

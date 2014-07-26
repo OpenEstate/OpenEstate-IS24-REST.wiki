@@ -1,7 +1,7 @@
 Notes about general usage
 =========================
 
-The following page shows some general examples, how to connect and authorize at the Webservice.
+The following page shows some general examples, how to connect and authorize at the Webservice. Besides this you can find further examples at the [[Import/Export API usage page|Usage-of-Import-Export-API]].
 
 
 Create a client instance

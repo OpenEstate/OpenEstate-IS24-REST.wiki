@@ -1,7 +1,7 @@
-Usage
-=====
+Notes about general usage
+=========================
 
-The following page shows some examples, how to use the library within your application.
+The following page shows some general examples, how to connect and authorize at the Webservice.
 
 
 Create a client instance

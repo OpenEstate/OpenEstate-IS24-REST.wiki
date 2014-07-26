@@ -18,7 +18,7 @@ package org.openestate.is24.restapi.examples;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
 
-public class Example
+public class DefaultClientExample
 {
   final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
   final static String CONSUMER_KEY = "my consumer key";
@@ -43,7 +43,7 @@ package org.openestate.is24.restapi.examples;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.hc42.HttpComponents42Client;
 
-public class Example
+public class HttpComponents42ClientExample
 {
   final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
   final static String CONSUMER_KEY = "my consumer key";
@@ -68,7 +68,7 @@ package org.openestate.is24.restapi.examples;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.hc43.HttpComponents43Client;
 
-public class Example
+public class HttpComponents43ClientExample
 {
   final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
   final static String CONSUMER_KEY = "my consumer key";
@@ -91,14 +91,16 @@ Create access token on first use
 Before the client can connect to an agency account at IS24, the owner of the agency needs to grant access to his data. Therefore an access token must be created on the first connection.
 
 ```java
-package org.openestate.is24.restapi.examples;
-
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import oauth.signpost.exception.OAuthException;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
+import org.openestate.is24.restapi.utils.Authorization;
 import org.openestate.is24.restapi.utils.Verification;
 
-public class Example
+public class VerificationExample
 {
   final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
   final static String CONSUMER_KEY = "my consumer key";
@@ -139,8 +141,6 @@ You can find an example PHP script, that handles those callbacks from IS24 and s
 After the user finished the verification process in his web-browser and received a verification code, the application can access the Webservice like that:
 
 ```java
-package org.openestate.is24.restapi.examples;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -150,7 +150,7 @@ import org.openestate.is24.restapi.DefaultClient;
 import org.openestate.is24.restapi.utils.Authorization;
 import org.openestate.is24.restapi.utils.Verification;
 
-public class Example
+public class VerificationExample
 {
   final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
   final static String CONSUMER_KEY = "my consumer key";
@@ -222,7 +222,7 @@ import oauth.signpost.exception.OAuthException;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
 
-public class Example
+public class AuthorizationExample
 {
   final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
   final static String CONSUMER_KEY = "my consumer key";

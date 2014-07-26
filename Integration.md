@@ -27,6 +27,16 @@ After you've extracted the binary package, you can find the following files and 
 * `TERMS-IS24.md` - a copy of the [terms of use by IS24](http://www.immobilienscout24.de/de/popup/produktinformationen/api-nutzungsbedigungen/)
 
 
+Add dependencies
+----------------
+
+At least you need to add `core/OpenEstate-IS24-REST-0.1.jar` and `core/lib/*.jar` to the dependencies of your application. In addition you can add one of the following addons:
+
+* If you want to make use of [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/), you also need to add `addon-hc42/OpenEstate-IS24-REST-hc42-0.1.jar` and `addon-hc42/lib/*.jar` to the dependencies of your application.
+
+* If you want to make use of [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/), you  also need to add `addon-hc43/OpenEstate-IS24-REST-hc43-0.1.jar` and `addon-hc43/lib/*.jar` to the dependencies of your application.
+
+
 Happy coding
 ------------
 

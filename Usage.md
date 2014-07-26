@@ -10,45 +10,78 @@ Create a client instance
 In the first step, you need to create a client, that communicates with the Webservice.
 
 
-**Create the default client:**
+### Create default client
 
 ```java
+package org.openestate.is24.restapi.examples;
+
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
 
-final String WEBSERVICE_URL = AbstractClient.LIVE_API;
-final String CONSUMER_KEY = "my consumer key";
-final String CONSUMER_SECRET = "my consumer secret";
-AbstractClient client = new DefaultClient(
-  WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
+public class DefaultClientExample
+{
+  final String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final String CONSUMER_KEY = "my consumer key";
+  final String CONSUMER_SECRET = "my consumer secret";
+
+  public static void main(String[] args)
+  {
+    AbstractClient client = new DefaultClient(
+      WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
+
+    // do something useful
+  }
+}
 ```
 
 
-**Create the client for [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/):**
+### Create client for [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/)
 
 ```java
+package org.openestate.is24.restapi.examples;
+
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.hc42.HttpComponents42Client;
 
-final String WEBSERVICE_URL = AbstractClient.LIVE_API;
-final String CONSUMER_KEY = "my consumer key";
-final String CONSUMER_SECRET = "my consumer secret";
-AbstractClient client = new HttpComponents42Client(
-  WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
+public class HttpComponents42ClientExample
+{
+  final String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final String CONSUMER_KEY = "my consumer key";
+  final String CONSUMER_SECRET = "my consumer secret";
+
+  public static void main(String[] args)
+  {
+    AbstractClient client = new HttpComponents42Client(
+      WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
+
+    // do something useful
+  }
+}
 ```
 
 
-**Create the client for [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/):**
+### Create the client for [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/):
 
 ```java
+package org.openestate.is24.restapi.examples;
+
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.hc43.HttpComponents43Client;
 
-final String WEBSERVICE_URL = AbstractClient.LIVE_API;
-final String CONSUMER_KEY = "my consumer key";
-final String CONSUMER_SECRET = "my consumer secret";
-AbstractClient client = new HttpComponents43Client(
-  WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
+public class HttpComponents43ClientExample
+{
+  final String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final String CONSUMER_KEY = "my consumer key";
+  final String CONSUMER_SECRET = "my consumer secret";
+
+  public static void main(String[] args)
+  {
+    AbstractClient client = new HttpComponents43Client(
+      WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
+
+    // do something useful
+  }
+}
 ```
 
 
@@ -58,21 +91,96 @@ Create access token on first use
 Before the client can connect to an agency account at IS24, the owner of the agency needs to grant access to his data. Therefore an access token must be created on the first connection.
 
 ```java
+package org.openestate.is24.restapi.examples;
+
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
 import org.openestate.is24.restapi.utils.Verification;
 
-final String WEBSERVICE_URL = AbstractClient.LIVE_API;
-final String CONSUMER_KEY = "my consumer key";
-final String CONSUMER_SECRET = "my consumer secret";
-final String CALLBACK_URL = "http://mywebsite.de/is24-callback.php";
+public class VerificationExample
+{
+  final String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final String CONSUMER_KEY = "my consumer key";
+  final String CONSUMER_SECRET = "my consumer secret";
+  final String CALLBACK_URL = "http://mywebsite.de/is24-callback.php";
 
-AbstractClient client = new DefaultClient(
-  WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
+  public static void main(String[] args)
+  {
+    AbstractClient client = new DefaultClient(
+      WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
 
-// request a verification from the webservice
-Verification v = client.fetchVerification( CALLBACK_URL );
-System.out.println( "Visit the following URL to verify access to an agency account at IS24:" );
-System.out.println( v.verificationUrl );
+    // request a verification from the webservice
+    Verification v = client.fetchVerification( CALLBACK_URL );
+    System.out.println( "Visit the following URL to verify access to an agency account at IS24:" );
+    System.out.println( v.verificationUrl );
 
+    // do something useful
+  }
+}
 ```
+
+The Webservice responds to `client.fetchVerification( CALLBACK_URL )` with a unique URL, that the user must open in his web-browser. In the web-browser the user must enter his login credentials from IS24 (if he is not already logged in). Afterwards he is asked to grant access to your application. 
+
+After access was granted or denied by the user, the web-browser is redirected to the URL, that was provided as `CALLBACK_URL`. IS24 appends the following parameters to the redirection URL:
+
+* `state` - contains the value `authorized`, if the user has granted access
+* `oauth_verifier` - contains the verification code, if the user has granted access
+* `oauth_token` - contains the token of the verification process
+
+You can find an example PHP script, that handles those callbacks from IS24 and shows the verification code to the user at [misc/php/is24-callback.php](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/misc/php/is24-callback.php).
+
+After the user finished the verification process in his web-browser and received a verification code, the application can access the Webservice like that:
+
+```java
+package org.openestate.is24.restapi.examples;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import org.openestate.is24.restapi.AbstractClient;
+import org.openestate.is24.restapi.DefaultClient;
+import org.openestate.is24.restapi.utils.Authorization;
+import org.openestate.is24.restapi.utils.Verification;
+
+public class VerificationExample
+{
+  final String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final String CONSUMER_KEY = "my consumer key";
+  final String CONSUMER_SECRET = "my consumer secret";
+  final String CALLBACK_URL = "http://mywebsite.de/is24-callback.php";
+
+  public static void main(String[] args)
+  {
+    AbstractClient client = new DefaultClient(
+      WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
+
+    // request a verification from the webservice
+    Verification v = client.fetchVerification( CALLBACK_URL );
+    System.out.println( "Visit the following URL to verify access to an agency account at IS24:" );
+    System.out.println( v.verificationUrl );
+
+    // read verification code from command line
+    String verificationCode = null;
+    System.out.println("Please enter your verification code: ");
+    try
+    {
+      BufferedReader bufferRead = new BufferedReader(new InputStreamReader(System.in));
+      verificationCode = bufferRead.readLine();
+    }
+    catch(Exception e)
+    {
+      throw new RuntimeException( "Can't read verification code!", ex );
+    }
+
+    // authorize at the webservice with the verification code
+    Authorization a = client.fetchVerification( v, verificationCode );
+    System.out.println( "The access token was created." );
+    System.out.println( "token  : " + a.accessToken );
+    System.out.println( "secret : " + a.accessTokenSecret );
+
+    // do something useful
+  }
+}
+```
+
+The call of `client.fetchVerification( v, verificationCode )` returns an **access token** and **access secret** for the user and his agency account. These values can be used for future connections with the Webservice for the user / agency. You should store these values at a safe place in your application.
+

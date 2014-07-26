@@ -102,7 +102,7 @@ public class VerificationExample
   final String WEBSERVICE_URL = AbstractClient.LIVE_API;
   final String CONSUMER_KEY = "my consumer key";
   final String CONSUMER_SECRET = "my consumer secret";
-  final String CALLBACK_URL = "http://mywebsite.de/is24-callback.php";
+  final String CALLBACK_URL = "http://mywebsite.com/is24-callback.php";
 
   public static void main( String[] args )
   {
@@ -144,7 +144,7 @@ public class VerificationExample
   final String WEBSERVICE_URL = AbstractClient.LIVE_API;
   final String CONSUMER_KEY = "my consumer key";
   final String CONSUMER_SECRET = "my consumer secret";
-  final String CALLBACK_URL = "http://mywebsite.de/is24-callback.php";
+  final String CALLBACK_URL = "http://mywebsite.com/is24-callback.php";
 
   public static void main( String[] args )
   {
@@ -208,7 +208,6 @@ public class AuthenticationExample
   final String CONSUMER_SECRET = "my consumer secret";
   final String ACCESS_KEY = "user's access key";
   final String ACCESS_SECRET = "user's access secret";
-  final String CALLBACK_URL = "http://mywebsite.de/is24-callback.php";
 
   public static void main( String[] args )
   {

@@ -40,4 +40,4 @@ At least you need to add `core/OpenEstate-IS24-REST-0.1.jar` and `core/lib/*.jar
 Happy coding
 ------------
 
-From now on you can use *OpenEstate-IS24-REST* within your application. Have a look at the [[usage page|Usage]] for some example code.
+From now on you can use *OpenEstate-IS24-REST* within your application. Have a look at the [[usage page|Usage-in-General]] for some example code.

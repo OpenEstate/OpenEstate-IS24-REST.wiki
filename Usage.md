@@ -169,14 +169,11 @@ public class VerificationExample
       throw new RuntimeException( "Can't read verification code!", ex );
     }
 
-    // fetch access tokens from the verification
-    Authorization a = client.fetchVerification( v, verificationCode );
+    // fetch access tokens and authorize at the webservice
+    Authorization a = client.authorizeAfterVerification( v, verificationCode );
     System.out.println( "The access token was created." );
     System.out.println( "token  : " + a.accessToken );
     System.out.println( "secret : " + a.accessTokenSecret );
-
-    // authorize at the webservice with the access token
-    client.authorize( a );
 
     // from now on the webservice is accessible for the client
   }

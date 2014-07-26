@@ -59,7 +59,6 @@ public class ExportRealEstatesExample
           System.out.println( "------------------" );
           System.out.println( "object id " + object.getId() + "" );
           System.out.println( "object title '" + object.getTitle() +  "'" );
-          System.out.println( "------------------" );
           System.out.println( xml );
         }
       }

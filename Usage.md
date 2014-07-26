@@ -194,12 +194,8 @@ After the verification process was finished for a user / agency, you should have
 ```java
 package org.openestate.is24.restapi.examples;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
-import org.openestate.is24.restapi.utils.Authorization;
-import org.openestate.is24.restapi.utils.Verification;
 
 public class AuthenticationExample
 {

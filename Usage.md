@@ -24,12 +24,12 @@ public class DefaultClientExample
   final String CONSUMER_KEY = "my consumer key";
   final String CONSUMER_SECRET = "my consumer secret";
 
-  public static void main(String[] args)
+  public static void main( String[] args )
   {
     AbstractClient client = new DefaultClient(
       WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
 
-    // do something useful
+    // do something useful with the client
   }
 }
 ```
@@ -49,12 +49,12 @@ public class HttpComponents42ClientExample
   final String CONSUMER_KEY = "my consumer key";
   final String CONSUMER_SECRET = "my consumer secret";
 
-  public static void main(String[] args)
+  public static void main( String[] args )
   {
     AbstractClient client = new HttpComponents42Client(
       WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
 
-    // do something useful
+    // do something useful with the client
   }
 }
 ```
@@ -74,12 +74,12 @@ public class HttpComponents43ClientExample
   final String CONSUMER_KEY = "my consumer key";
   final String CONSUMER_SECRET = "my consumer secret";
 
-  public static void main(String[] args)
+  public static void main( String[] args )
   {
     AbstractClient client = new HttpComponents43Client(
       WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
 
-    // do something useful
+    // do something useful with the client
   }
 }
 ```
@@ -104,7 +104,7 @@ public class VerificationExample
   final String CONSUMER_SECRET = "my consumer secret";
   final String CALLBACK_URL = "http://mywebsite.de/is24-callback.php";
 
-  public static void main(String[] args)
+  public static void main( String[] args )
   {
     AbstractClient client = new DefaultClient(
       WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
@@ -113,8 +113,6 @@ public class VerificationExample
     Verification v = client.fetchVerification( CALLBACK_URL );
     System.out.println( "Visit the following URL to verify access to an agency account at IS24:" );
     System.out.println( v.verificationUrl );
-
-    // do something useful
   }
 }
 ```
@@ -148,7 +146,7 @@ public class VerificationExample
   final String CONSUMER_SECRET = "my consumer secret";
   final String CALLBACK_URL = "http://mywebsite.de/is24-callback.php";
 
-  public static void main(String[] args)
+  public static void main( String[] args )
   {
     AbstractClient client = new DefaultClient(
       WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
@@ -171,16 +169,56 @@ public class VerificationExample
       throw new RuntimeException( "Can't read verification code!", ex );
     }
 
-    // authorize at the webservice with the verification code
+    // fetch access tokens from the verification
     Authorization a = client.fetchVerification( v, verificationCode );
     System.out.println( "The access token was created." );
     System.out.println( "token  : " + a.accessToken );
     System.out.println( "secret : " + a.accessTokenSecret );
 
-    // do something useful
+    // authorize at the webservice with the access token
+    client.authorize( a );
+
+    // from now on the webservice is accessible for the client
   }
 }
 ```
 
 The call of `client.fetchVerification( v, verificationCode )` returns an **access token** and **access secret** for the user and his agency account. These values can be used for future connections with the Webservice for the user / agency. You should store these values at a safe place in your application.
 
+
+Connect with an access token
+----------------------------
+
+After the verification process was finished for a user / agency, you should have an **access token** and **access secret**. These values can be used for any connections in the future for that certain user / agency.
+
+```java
+package org.openestate.is24.restapi.examples;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import org.openestate.is24.restapi.AbstractClient;
+import org.openestate.is24.restapi.DefaultClient;
+import org.openestate.is24.restapi.utils.Authorization;
+import org.openestate.is24.restapi.utils.Verification;
+
+public class AuthenticationExample
+{
+  final String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final String CONSUMER_KEY = "my consumer key";
+  final String CONSUMER_SECRET = "my consumer secret";
+  final String ACCESS_KEY = "user's access key";
+  final String ACCESS_SECRET = "user's access secret";
+  final String CALLBACK_URL = "http://mywebsite.de/is24-callback.php";
+
+  public static void main( String[] args )
+  {
+    AbstractClient client = new DefaultClient(
+      WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
+
+    // authorize at the webservice with the access token
+    client.authorize( ACCESS_KEY, ACCESS_SECRET );
+
+    // from now on the webservice is accessible for the client
+  }
+}
+```

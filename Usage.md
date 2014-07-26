@@ -164,7 +164,7 @@ public class VerificationExample
       BufferedReader bufferRead = new BufferedReader(new InputStreamReader(System.in));
       verificationCode = bufferRead.readLine();
     }
-    catch(Exception e)
+    catch( Exception e )
     {
       throw new RuntimeException( "Can't read verification code!", ex );
     }

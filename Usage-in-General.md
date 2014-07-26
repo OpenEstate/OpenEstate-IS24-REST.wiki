@@ -18,11 +18,11 @@ package org.openestate.is24.restapi.examples;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
 
-public class DefaultClientExample
+public class Example
 {
-  final String WEBSERVICE_URL = AbstractClient.LIVE_API;
-  final String CONSUMER_KEY = "my consumer key";
-  final String CONSUMER_SECRET = "my consumer secret";
+  final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final static String CONSUMER_KEY = "my consumer key";
+  final static String CONSUMER_SECRET = "my consumer secret";
 
   public static void main( String[] args )
   {
@@ -43,11 +43,11 @@ package org.openestate.is24.restapi.examples;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.hc42.HttpComponents42Client;
 
-public class HttpComponents42ClientExample
+public class Example
 {
-  final String WEBSERVICE_URL = AbstractClient.LIVE_API;
-  final String CONSUMER_KEY = "my consumer key";
-  final String CONSUMER_SECRET = "my consumer secret";
+  final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final static String CONSUMER_KEY = "my consumer key";
+  final static String CONSUMER_SECRET = "my consumer secret";
 
   public static void main( String[] args )
   {
@@ -68,11 +68,11 @@ package org.openestate.is24.restapi.examples;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.hc43.HttpComponents43Client;
 
-public class HttpComponents43ClientExample
+public class Example
 {
-  final String WEBSERVICE_URL = AbstractClient.LIVE_API;
-  final String CONSUMER_KEY = "my consumer key";
-  final String CONSUMER_SECRET = "my consumer secret";
+  final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final static String CONSUMER_KEY = "my consumer key";
+  final static String CONSUMER_SECRET = "my consumer secret";
 
   public static void main( String[] args )
   {
@@ -93,16 +93,17 @@ Before the client can connect to an agency account at IS24, the owner of the age
 ```java
 package org.openestate.is24.restapi.examples;
 
+import oauth.signpost.exception.OAuthException;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
 import org.openestate.is24.restapi.utils.Verification;
 
-public class VerificationExample
+public class Example
 {
-  final String WEBSERVICE_URL = AbstractClient.LIVE_API;
-  final String CONSUMER_KEY = "my consumer key";
-  final String CONSUMER_SECRET = "my consumer secret";
-  final String CALLBACK_URL = "http://mywebsite.com/is24-callback.php";
+  final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final static String CONSUMER_KEY = "my consumer key";
+  final static String CONSUMER_SECRET = "my consumer secret";
+  final static String CALLBACK_URL = "http://mywebsite.com/is24-callback.php";
 
   public static void main( String[] args )
   {
@@ -110,7 +111,15 @@ public class VerificationExample
       WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
 
     // request a verification from the webservice
-    Verification v = client.fetchVerification( CALLBACK_URL );
+    Verification v = null;
+    try
+    {
+      v = client.fetchVerification( CALLBACK_URL );
+    }
+    catch (OAuthException ex)
+    {
+      throw new RuntimeException( "Can't fetch verification!", ex );
+    }
     System.out.println( "Visit the following URL to verify access to an agency account at IS24:" );
     System.out.println( v.verificationUrl );
   }
@@ -133,18 +142,20 @@ After the user finished the verification process in his web-browser and received
 package org.openestate.is24.restapi.examples;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
+import oauth.signpost.exception.OAuthException;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
 import org.openestate.is24.restapi.utils.Authorization;
 import org.openestate.is24.restapi.utils.Verification;
 
-public class VerificationExample
+public class Example
 {
-  final String WEBSERVICE_URL = AbstractClient.LIVE_API;
-  final String CONSUMER_KEY = "my consumer key";
-  final String CONSUMER_SECRET = "my consumer secret";
-  final String CALLBACK_URL = "http://mywebsite.com/is24-callback.php";
+  final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final static String CONSUMER_KEY = "my consumer key";
+  final static String CONSUMER_SECRET = "my consumer secret";
+  final static String CALLBACK_URL = "http://mywebsite.com/is24-callback.php";
 
   public static void main( String[] args )
   {
@@ -152,7 +163,15 @@ public class VerificationExample
       WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
 
     // request a verification from the webservice
-    Verification v = client.fetchVerification( CALLBACK_URL );
+    Verification v = null;
+    try
+    {
+      v = client.fetchVerification( CALLBACK_URL );
+    }
+    catch (OAuthException ex)
+    {
+      throw new RuntimeException( "Can't fetch verification!", ex );
+    }
     System.out.println( "Visit the following URL to verify access to an agency account at IS24:" );
     System.out.println( v.verificationUrl );
 
@@ -164,13 +183,21 @@ public class VerificationExample
       BufferedReader bufferRead = new BufferedReader(new InputStreamReader(System.in));
       verificationCode = bufferRead.readLine();
     }
-    catch( Exception e )
+    catch(IOException ex)
     {
       throw new RuntimeException( "Can't read verification code!", ex );
     }
 
     // fetch access tokens and authorize at the webservice
-    Authorization a = client.authorizeAfterVerification( v, verificationCode );
+    Authorization a = null;
+    try
+    {
+      a = client.authorizeAfterVerification( v, verificationCode );
+    }
+    catch (OAuthException ex)
+    {
+      throw new RuntimeException( "Can't fetch authorization!", ex );
+    }
     System.out.println( "The access token was created." );
     System.out.println( "token  : " + a.accessToken );
     System.out.println( "secret : " + a.accessTokenSecret );
@@ -191,16 +218,17 @@ After the verification process was finished for a user / agency, you should have
 ```java
 package org.openestate.is24.restapi.examples;
 
+import oauth.signpost.exception.OAuthException;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
 
-public class AuthenticationExample
+public class Example
 {
-  final String WEBSERVICE_URL = AbstractClient.LIVE_API;
-  final String CONSUMER_KEY = "my consumer key";
-  final String CONSUMER_SECRET = "my consumer secret";
-  final String ACCESS_KEY = "user's access key";
-  final String ACCESS_SECRET = "user's access secret";
+  final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final static String CONSUMER_KEY = "my consumer key";
+  final static String CONSUMER_SECRET = "my consumer secret";
+  final static String ACCESS_KEY = "user's access key";
+  final static String ACCESS_SECRET = "user's access secret";
 
   public static void main( String[] args )
   {
@@ -208,7 +236,14 @@ public class AuthenticationExample
       WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
 
     // authorize at the webservice with the access token
-    client.authorize( ACCESS_KEY, ACCESS_SECRET );
+    try
+    {
+      client.authorize( ACCESS_KEY, ACCESS_SECRET );
+    }
+    catch (OAuthException ex)
+    {
+      throw new RuntimeException( "Authorization failed!", ex );
+    }
 
     // from now on the webservice is accessible for the client
   }

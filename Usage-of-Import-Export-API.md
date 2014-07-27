@@ -84,3 +84,4 @@ public class ExportRealEstatesExample
   }
 }
 ```
+(extracted from [ExportRealEstatesExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/ExportRealEstatesExample.java))

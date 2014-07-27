@@ -33,7 +33,7 @@ public class DefaultClientExample
   }
 }
 ```
-
+(extracted from [DefaultClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/DefaultClientExample.java))
 
 ### Create client for [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/)
 
@@ -58,6 +58,7 @@ public class HttpComponents42ClientExample
   }
 }
 ```
+(extracted from [HttpComponents42ClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/HttpComponents42ClientExample.java))
 
 
 ### Create the client for [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/):
@@ -83,6 +84,7 @@ public class HttpComponents43ClientExample
   }
 }
 ```
+(extracted from [HttpComponents43ClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/HttpComponents43ClientExample.java))
 
 
 Create access token on first use
@@ -127,6 +129,7 @@ public class VerificationExample
   }
 }
 ```
+(extracted from [VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
 
 The Webservice responds to `client.fetchVerification( CALLBACK_URL )` with a unique URL, that the user must open in his web-browser. In the web-browser the user must enter his login credentials from IS24 (if he is not already logged in). Afterwards he is asked to grant access to your application. 
 
@@ -206,6 +209,7 @@ public class VerificationExample
   }
 }
 ```
+(extracted from [VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
 
 The call of `client.fetchVerification( v, verificationCode )` returns an **access token** and **access secret** for the user and his agency account. These values can be used for future connections with the Webservice for the user / agency. You should store these values at a safe place in your application.
 
@@ -249,3 +253,4 @@ public class AuthorizationExample
   }
 }
 ```
+(extracted from [AuthorizationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/AuthorizationExample.java))

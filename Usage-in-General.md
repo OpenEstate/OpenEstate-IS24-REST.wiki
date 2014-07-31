@@ -13,8 +13,6 @@ In the first step, you need to create a client, that communicates with the Webse
 ### Create default client
 
 ```java
-package org.openestate.is24.restapi.examples;
-
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
 
@@ -38,8 +36,6 @@ public class DefaultClientExample
 ### Create client for [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/)
 
 ```java
-package org.openestate.is24.restapi.examples;
-
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.hc42.HttpComponents42Client;
 
@@ -64,8 +60,6 @@ public class HttpComponents42ClientExample
 ### Create the client for [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/):
 
 ```java
-package org.openestate.is24.restapi.examples;
-
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.hc43.HttpComponents43Client;
 
@@ -220,8 +214,6 @@ Connect with an access token
 After the verification process was finished for a user / agency, you should have an **access token** and **access secret**. These values can be used for any connections in the future for that certain user / agency.
 
 ```java
-package org.openestate.is24.restapi.examples;
-
 import oauth.signpost.exception.OAuthException;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;

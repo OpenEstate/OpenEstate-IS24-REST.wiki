@@ -30,11 +30,11 @@ After you've extracted the binary package, you can find the following files and 
 Add dependencies
 ----------------
 
-At least you need to add `OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.1.jar` and `OpenEstate-IS24-REST/lib/*.jar` to the dependencies of your application. In addition you can add one of the following addons:
+At least you need to add `OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.1.1.jar` and `OpenEstate-IS24-REST/lib/*.jar` to the dependencies of your application. In addition you can add one of the following addons:
 
-* If you want to use [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/), you also need to add `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.1.jar` and `OpenEstate-IS24-REST-hc42/lib/*.jar` to the dependencies of your application.
+* If you want to use [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/), you also need to add `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.1.1.jar` and `OpenEstate-IS24-REST-hc42/lib/*.jar` to the dependencies of your application.
 
-* If you want to use [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/), you  also need to add `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.1.jar` and `OpenEstate-IS24-REST-hc43/lib/*.jar` to the dependencies of your application.
+* If you want to use [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/), you  also need to add `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.1.1.jar` and `OpenEstate-IS24-REST-hc43/lib/*.jar` to the dependencies of your application.
 
 
 Happy coding

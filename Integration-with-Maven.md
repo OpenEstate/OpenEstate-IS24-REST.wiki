@@ -1,11 +1,12 @@
 Integration with Maven
 ======================
 
-The following page describes, how to integrate the library into your [Maven](http://maven.apache.org/) project.
+The following page describes how to integrate *OpenEstate-IS24-REST* into your
+[Maven](http://maven.apache.org/) project.
 
 
-Register repository
--------------------
+Register the repository
+-----------------------
 
 Register the following repository to get **releases** of *OpenEstate-IS24-REST*:
 
@@ -39,6 +40,7 @@ Register the following repository to get **snapshots** of *OpenEstate-IS24-REST*
 </repositories>
 ```
 
+
 Add dependencies
 ----------------
 
@@ -51,7 +53,10 @@ Add the following dependency to your project's `pom.xml` at minimum:
   <version>0.2-SNAPSHOT</version>
 </dependency>
 ```
-In order to use [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/) for HTTP communication, you also need the following dependency in your project's `pom.xml`:
+
+In order to use [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/)
+for HTTP communication, you also need the following dependency in your project's
+`pom.xml`:
 
 ```xml
 <dependency>
@@ -61,7 +66,9 @@ In order to use [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-
 </dependency>
 ```
 
-In order to use [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/) for HTTP communication, you also need the following dependency in your project's `pom.xml`:
+In order to use [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/)
+for HTTP communication, you also need the following dependency in your project's
+`pom.xml`:
 
 ```xml
 <dependency>
@@ -71,7 +78,9 @@ In order to use [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-
 </dependency>
 ```
 
+
 Happy coding
 ------------
 
-From now on you can use *OpenEstate-IS24-REST* within your application. Have a look at the [[usage page|Usage-in-General]] for some example code.
+From now on you can use *OpenEstate-IS24-REST* within your application. Have a
+look at the [[usage page|Usage-in-General]] for some example code.

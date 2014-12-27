@@ -1,27 +1,31 @@
 Usage of the Import/Export-API
 ==============================
 
-The following page shows some examples, how to use the [Import/Export-API](http://api.immobilienscout24.de/our-apis/import-export.html). Beforehand you should take a look at the [[general examples|Usage-in-General]].
+The following page shows some examples how to use the
+[Import/Export-API](http://api.immobilienscout24.de/our-apis/import-export.html).
+Beforehand you should take a look at the [[general examples|Usage-in-General]].
 
 
-Export a list of real estates
------------------------------
+Download a list of real estates
+-------------------------------
+
+The following example illustrates the export of all real estates, that are
+available through the Webservice.
+
 
 ```java
-package org.openestate.is24.restapi.examples;
-
 import java.io.IOException;
 import javax.xml.bind.JAXBException;
 import oauth.signpost.exception.OAuthException;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
-import org.openestate.is24.restapi.ImportExport;
+import org.openestate.is24.restapi.ImportExport.RealEstateService;
 import org.openestate.is24.restapi.utils.RequestFailedException;
-import org.openestate.is24.restapi.xml.XmlUtils;
+import org.openestate.is24.restapi.utils.XmlUtils;
 import org.openestate.is24.restapi.xml.offerlistelement.OfferRealEstateForList;
 import org.openestate.is24.restapi.xml.realestates.RealEstates;
 
-public class ExportRealEstatesExample
+public class DownloadRealEstateListExample
 {
   final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
   final static String CONSUMER_KEY = "my consumer key";
@@ -52,7 +56,7 @@ public class ExportRealEstatesExample
       page++;
       try
       {
-        result = ImportExport.RealEstateService.getAll( client, null, null, 10, 0, true );
+        result = RealEstateService.getAll( client, null, null, 10, page, true );
         for (OfferRealEstateForList object : result.getRealEstateList().getRealEstateElement())
         {
           String xml = XmlUtils.marshal( object, "UTF-8", true );
@@ -84,26 +88,28 @@ public class ExportRealEstatesExample
   }
 }
 ```
-(extracted from [ExportRealEstatesExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/ExportRealEstatesExample.java))
+
+(extracted from
+[DownloadRealEstateListExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/DownloadRealEstateListExample.java))
 
 
-Export a single real estate
----------------------------
+Download a single real estate
+-----------------------------
+
+The following example illustrates the export of a single real estate.
 
 ```java
-package org.openestate.is24.restapi.examples;
-
 import java.io.IOException;
 import javax.xml.bind.JAXBException;
 import oauth.signpost.exception.OAuthException;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
-import org.openestate.is24.restapi.ImportExport;
+import org.openestate.is24.restapi.ImportExport.RealEstateService;
 import org.openestate.is24.restapi.utils.RequestFailedException;
-import org.openestate.is24.restapi.xml.XmlUtils;
+import org.openestate.is24.restapi.utils.XmlUtils;
 import org.openestate.is24.restapi.xml.realestates.RealEstate;
 
-public class ExportRealEstateExample
+public class DownloadRealEstateExample
 {
   final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
   final static String CONSUMER_KEY = "my consumer key";
@@ -133,7 +139,7 @@ public class ExportRealEstateExample
     {
       System.out.println( "------------------" );
       System.out.println( "Get object with IS24-ID " + is24ObjectId );
-      RealEstate object = ImportExport.RealEstateService.getByIs24Id( client, is24ObjectId );
+      RealEstate object = RealEstateService.getByIs24Id( client, is24ObjectId );
       if (object==null)
       {
         System.out.println( "Can't find object for IS24-ID " + is24ObjectId + "!" );
@@ -168,7 +174,7 @@ public class ExportRealEstateExample
     {
       System.out.println( "------------------" );
       System.out.println( "Get object with external ID " + externalObjectId );
-      RealEstate object = ImportExport.RealEstateService.getByExternalId( client, externalObjectId );
+      RealEstate object = RealEstateService.getByExternalId( client, externalObjectId );
       if (object==null)
       {
         System.out.println( "Can't find object for external ID " + externalObjectId + "!" );
@@ -200,23 +206,26 @@ public class ExportRealEstateExample
   }
 }
 ```
-(extracted from [ExportRealEstateExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/ExportRealEstateExample.java))
+
+(extracted from
+[DownloadRealEstateExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.2/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/DownloadRealEstateExample.java))
 
 
-Import a real estate
+Upload a real estate
 --------------------
 
-```java
-package org.openestate.is24.restapi.examples;
+The following example illustrates the upload of a single real estate to the
+Webservice through the low level methods (see
+[`ImportExport.java`](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.2/OpenEstate-IS24-REST/src/main/java/org/openestate/is24/restapi/ImportExport.java)).
 
+```java
 import java.io.IOException;
 import javax.xml.bind.JAXBException;
 import oauth.signpost.exception.OAuthException;
 import org.openestate.is24.restapi.AbstractClient;
 import org.openestate.is24.restapi.DefaultClient;
-import org.openestate.is24.restapi.ImportExport;
+import org.openestate.is24.restapi.ImportExport.RealEstateService;
 import org.openestate.is24.restapi.utils.RequestFailedException;
-import org.openestate.is24.restapi.utils.Resource;
 import org.openestate.is24.restapi.xml.common.BuildingEnergyRatingType;
 import org.openestate.is24.restapi.xml.common.BuildingType;
 import org.openestate.is24.restapi.xml.common.ConstructionPhaseType;
@@ -224,14 +233,13 @@ import org.openestate.is24.restapi.xml.common.Currency;
 import org.openestate.is24.restapi.xml.common.HeatingTypeEnev2014;
 import org.openestate.is24.restapi.xml.common.InteriorQuality;
 import org.openestate.is24.restapi.xml.common.MarketingType;
-import org.openestate.is24.restapi.xml.common.Messages;
 import org.openestate.is24.restapi.xml.common.PriceIntervalType;
 import org.openestate.is24.restapi.xml.common.RealEstateCondition;
 import org.openestate.is24.restapi.xml.common.YesNoNotApplicableType;
 import org.openestate.is24.restapi.xml.common.YesNotApplicableType;
 import org.openestate.is24.restapi.xml.realestates.HouseBuy;
 
-public class ImportRealEstateExample
+public class UploadRealEstateExample
 {
   final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
   final static String CONSUMER_KEY = "my consumer key";
@@ -332,18 +340,16 @@ public class ImportRealEstateExample
     {
       // send as new object to IS24
       System.out.println( "Send as new object to IS24" );
-      Messages messages = ImportExport.RealEstateService.post( client, object );
-      Resource createdResource = Resource.getCreatedResource( messages );
-      long is24ObjectId = createdResource.id;
+      long is24ObjectId = RealEstateService.post( client, object );
       System.out.println( "Object was created with IS24-ID #" + is24ObjectId );
 
       // update object at IS24
       System.out.println( "Send again as update to IS24" );
-      ImportExport.RealEstateService.putByIs24Id( client, object, is24ObjectId );
+      RealEstateService.putByIs24Id( client, object, is24ObjectId );
 
       // remove object from IS24
       System.out.println( "Remove object from IS24" );
-      ImportExport.RealEstateService.deleteByIs24Id( client, is24ObjectId );
+      RealEstateService.deleteByIs24Id( client, is24ObjectId );
     }
     catch (RequestFailedException ex)
     {
@@ -365,4 +371,153 @@ public class ImportRealEstateExample
   }
 }
 ```
-(extracted from [ImportRealEstateExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/ImportRealEstateExample.java))
+
+(extracted from
+[UploadRealEstateExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.2/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/UploadRealEstateExample.java))
+
+
+Bulk upload of multiple real estates and contacts
+-------------------------------------------------
+
+The following example illustrates a bulk upload of multiple real estates and
+contact persons through the high level methods (see
+[`ExportPool.java`](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.2/OpenEstate-IS24-REST/src/main/java/org/openestate/is24/restapi/utils/ExportPool.java) and
+[`ExportHandler.java`](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.2/OpenEstate-IS24-REST/src/main/java/org/openestate/is24/restapi/utils/ExportHandler.java)).
+
+```java
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import oauth.signpost.exception.OAuthException;
+import org.apache.commons.lang3.ArrayUtils;
+import org.apache.commons.lang3.RandomUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.openestate.is24.restapi.AbstractClient;
+import org.openestate.is24.restapi.DefaultClient;
+import org.openestate.is24.restapi.utils.ExportHandler;
+import org.openestate.is24.restapi.utils.ExportMessage;
+import org.openestate.is24.restapi.utils.ExportPool;
+import org.openestate.is24.restapi.utils.RandomRealEstateFactory;
+import org.openestate.is24.restapi.xml.common.RealtorContactDetails;
+import org.openestate.is24.restapi.xml.realestates.RealEstate;
+
+public class BulkUploadExample
+{
+  final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
+  final static String CONSUMER_KEY = "my consumer key";
+  final static String CONSUMER_SECRET = "my consumer secret";
+  final static String ACCESS_KEY = "user's access key";
+  final static String ACCESS_SECRET = "user's access secret";
+
+  public static void main( String[] args )
+  {
+    RandomRealEstateFactory factory = new RandomRealEstateFactory();
+
+    // create an export pool, that holds the objects for export
+    ExportPool pool = new ExportPool();
+    try
+    {
+      try
+      {
+        // create some random contact persons
+        List<String> contactIds = new ArrayList<String>();
+        int contactCount = RandomUtils.nextInt( 1, 5 );
+        for (int i=0; i<contactCount; i++)
+        {
+          RealtorContactDetails contact = factory.createRandomContact();
+          contact.setExternalId( "TEST_" + i );
+          contactIds.add( contact.getExternalId() );
+
+          // add randomly created contact person to the export pool
+          pool.putContact( contact );
+        }
+
+        // create some random real estates
+        for (RandomRealEstateFactory.Type type : RandomRealEstateFactory.Type.values())
+        {
+          RealEstate object = factory.createRandomObject( type );
+          object.setExternalId( "TEST_" + type.name() );
+
+          // assign one of the randomly created contacts to the real estate
+          object.setContact( new RealEstate.Contact() );
+          object.getContact().setExternalId( contactIds.get(
+            RandomUtils.nextInt( 0, contactIds.size() ) ) );
+
+          // add randomly created real estate to the export pool
+          pool.putObject( object );
+        }
+      }
+      catch (IOException ex)
+      {
+        throw new RuntimeException( "Can't build export pool!", ex );
+      }
+
+      // create a client, that communicates with the Webservice
+      AbstractClient client = new DefaultClient(
+        WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
+
+      // authorize the client with the access token
+      try
+      {
+        client.authorize( ACCESS_KEY, ACCESS_SECRET );
+      }
+      catch (OAuthException ex)
+      {
+        throw new RuntimeException( "Authorization failed!", ex );
+      }
+
+      // send export pool to the Webservice
+      try
+      {
+        ExportHandler handler = new ExportHandler();
+
+        // start the export process
+        ExportMessage[] messages = handler.export( client, pool, true, false );
+
+        // process messages, that occured during the export process
+        if (ArrayUtils.isEmpty( messages ))
+        {
+          System.out.println( "No messages were received." );
+        }
+        else
+        {
+          // print messages to console
+          System.out.println( messages.length + " messages received." );
+          for (ExportMessage message : messages)
+          {
+            String level = message.getLevel().name();
+            String code = message.getCode().name();
+            if (!StringUtils.isBlank( message.getObjectId() ))
+            {
+              System.out.println( level + " for real estate "
+                + "'" + message.getObjectId() + "'" );
+            }
+            else if (!StringUtils.isBlank( message.getContactId() ))
+            {
+              System.out.println( level + " for contact person "
+                + "'" + message.getContactId() + "'" );
+            }
+            else
+            {
+              System.out.println( "general " + level );
+            }
+            System.out.println( "> " + code );
+            System.out.println( "> " + message.getMessage() );
+          }
+        }
+      }
+      catch (IOException ex)
+      {
+        throw new RuntimeException( "Can't send export pool to the Webservice!", ex );
+      }
+    }
+    finally
+    {
+      pool.cleanup();
+    }
+  }
+}
+```
+
+(extracted from
+[BulkUploadExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.2/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/BulkUploadExample.java))

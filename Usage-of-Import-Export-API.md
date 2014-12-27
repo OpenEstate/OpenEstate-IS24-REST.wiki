@@ -90,7 +90,7 @@ public class DownloadRealEstateListExample
 ```
 
 (extracted from
-[DownloadRealEstateListExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/DownloadRealEstateListExample.java))
+[DownloadRealEstateListExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.2/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/DownloadRealEstateListExample.java))
 
 
 Download a single real estate

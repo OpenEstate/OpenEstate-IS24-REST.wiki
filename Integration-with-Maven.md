@@ -18,9 +18,9 @@ need to register the following repository in your `settings.xml` / `pom.xml`:
 ```xml
 <repositories>
   <repository>
-    <id>OpenEstate.org</id>
-    <name>OpenEstate.org</name>
-    <url>http://maven.openestate.org/</url>
+    <id>ossrh</id>
+    <name>Open Source Project Repository Hosting</name>
+    <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
     <snapshots>
       <enabled>true</enabled>
       <checksumPolicy>fail</checksumPolicy>

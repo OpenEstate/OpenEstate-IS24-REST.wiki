@@ -8,30 +8,19 @@ The following page describes how to integrate *OpenEstate-IS24-REST* into your
 Register the repository
 -----------------------
 
-Register the following repository to get **releases** of *OpenEstate-IS24-REST*:
+Every **stable release** of *OpenEstate-IS24-REST* is published at the
+[Maven Central Repository](http://search.maven.org/#search|ga|1|org.openestate.is24).
+Therefore you don't need to configure any repositories in your Maven settings.
+
+In order to get latest **development snapshots** of *OpenEstate-IS24-REST*, you
+need to register the following repository in your `settings.xml` / `pom.xml`:
 
 ```xml
 <repositories>
   <repository>
-    <id>OpenEstate.org</id>
-    <name>OpenEstate.org</name>
-    <url>http://maven.openestate.org/</url>
-    <releases>
-      <enabled>true</enabled>
-      <checksumPolicy>fail</checksumPolicy>
-    </releases>
-  </repository>
-</repositories>
-```
-
-Register the following repository to get **snapshots** of *OpenEstate-IS24-REST*:
-
-```xml
-<repositories>
-  <repository>
-    <id>OpenEstate.org</id>
-    <name>OpenEstate.org</name>
-    <url>http://maven.openestate.org/</url>
+    <id>ossrh</id>
+    <name>Open Source Project Repository Hosting</name>
+    <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
     <snapshots>
       <enabled>true</enabled>
       <checksumPolicy>fail</checksumPolicy>
@@ -50,7 +39,7 @@ Add the following dependency to your project's `pom.xml` at minimum:
 <dependency>
   <groupId>org.openestate.is24</groupId>
   <artifactId>OpenEstate-IS24-REST</artifactId>
-  <version>0.2.3</version>
+  <version>0.3</version>
 </dependency>
 ```
 
@@ -62,7 +51,7 @@ for HTTP communication, you also need the following dependency in your project's
 <dependency>
   <groupId>org.openestate.is24</groupId>
   <artifactId>OpenEstate-IS24-REST-hc42</artifactId>
-  <version>0.2.3</version>
+  <version>0.3</version>
 </dependency>
 ```
 
@@ -74,7 +63,7 @@ for HTTP communication, you also need the following dependency in your project's
 <dependency>
   <groupId>org.openestate.is24</groupId>
   <artifactId>OpenEstate-IS24-REST-hc43</artifactId>
-  <version>0.2.3</version>
+  <version>0.3</version>
 </dependency>
 ```
 

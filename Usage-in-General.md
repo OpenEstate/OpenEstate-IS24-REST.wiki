@@ -36,7 +36,7 @@ public class DefaultClientExample
 ```
 
 (extracted from
-[DefaultClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.3/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/DefaultClientExample.java))
+[DefaultClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/DefaultClientExample.java))
 
 
 ### Create client for [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/)
@@ -62,7 +62,7 @@ public class HttpComponents42ClientExample
 ```
 
 (extracted from
-[HttpComponents42ClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.3/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/HttpComponents42ClientExample.java))
+[HttpComponents42ClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/HttpComponents42ClientExample.java))
 
 
 ### Create the client for [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/):
@@ -88,7 +88,7 @@ public class HttpComponents43ClientExample
 ```
 
 (extracted from
-[HttpComponents43ClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.3/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/HttpComponents43ClientExample.java))
+[HttpComponents43ClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/HttpComponents43ClientExample.java))
 
 
 Create access token on first use
@@ -137,7 +137,7 @@ public class VerificationExample
 ```
 
 (extracted from
-[VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.3/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
+[VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
 
 The Webservice responds to `client.fetchVerification( CALLBACK_URL )` with a
 unique URL, that the user must open in his web-browser. In the web-browser the
@@ -156,7 +156,7 @@ parameters to the redirection URL:
 
 You can find an example PHP script, that handles those callbacks from IS24 and
 shows the verification code to the user at
-[misc/php/is24-callback.php](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.3/misc/php/is24-callback.php).
+[misc/php/is24-callback.php](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/misc/php/is24-callback.php).
 
 After the user finished the verification process in his web browser and received
 a verification code, the application can access the Webservice like that:
@@ -229,7 +229,7 @@ public class VerificationExample
 ```
 
 (extracted from
-[VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.3/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
+[VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
 
 The call of `client.fetchVerification( v, verificationCode )` returns an
 **access token** and **access secret** for the user and his agency account.
@@ -278,4 +278,4 @@ public class AuthorizationExample
 ```
 
 (extracted from
-[AuthorizationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.3/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/AuthorizationExample.java))
+[AuthorizationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/OpenEstate-IS24-REST-examples/src/main/java/org/openestate/is24/restapi/examples/AuthorizationExample.java))

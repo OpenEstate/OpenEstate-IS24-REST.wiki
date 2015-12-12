@@ -18,32 +18,32 @@ folders:
 
 -   `OpenEstate-IS24-REST` folder
     contains the core library.
-    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.3.jar`
+    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.4-SNAPSHOT.jar`
         is the compiled core library.
-    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.3-javadoc.jar`
+    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.4-SNAPSHOT-javadoc.jar`
         contains javadocs of the core library.
-    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.3-sources.jar`
+    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.4-SNAPSHOT-sources.jar`
         contains sources of the core library.
     -   `OpenEstate-IS24-REST/lib` folder
         contains dependencies for the core library.
 
 -   `OpenEstate-IS24-REST-examples` folder
     contains the library with usage examples.
-    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-examples-0.3.jar`
+    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-examples-0.4-SNAPSHOT.jar`
         is the compiled examples library.
-    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-examples-0.3-javadoc.jar`
+    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-examples-0.4-SNAPSHOT-javadoc.jar`
         contains javadocs of the examples library.
-    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-examples-0.3-sources.jar`
+    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-examples-0.4-SNAPSHOT-sources.jar`
         contains sources of the examples library.
 
 -   `OpenEstate-IS24-REST-hc42` folder
     contains the addon library for
     [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/).
-    -   `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.3.jar`
+    -   `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.4-SNAPSHOT.jar`
         is the compiled addon library.
-    -   `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.3-javadoc.jar`
+    -   `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.4-SNAPSHOT-javadoc.jar`
         contains javadocs of the addon library.
-    -   `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.3-sources.jar`
+    -   `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.4-SNAPSHOT-sources.jar`
         contains sources of the addon library.
     -   `OpenEstate-IS24-REST-hc42/lib` folder
         contains dependencies for the addon library.
@@ -51,22 +51,22 @@ folders:
 -   `OpenEstate-IS24-REST-hc43` folder
     contains the addon library for
     [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/).
-    -   `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.3.jar`
+    -   `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.4-SNAPSHOT.jar`
         is the compiled addon library.
-    -   `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.3-javadoc.jar`
+    -   `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.4-SNAPSHOT-javadoc.jar`
         contains javadocs of the addon library.
-    -   `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.3-sources.jar`
+    -   `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.4-SNAPSHOT-sources.jar`
         contains sources of the addon library.
     -   `OpenEstate-IS24-REST-hc43/lib` folder
         contains dependencies for the addon library.
 
 -   `OpenEstate-IS24-REST-webapp` folder
     contains the example web application.
-    -   `OpenEstate-IS24-REST-webapp/OpenEstate-IS24-REST-webapp-0.3.war`
+    -   `OpenEstate-IS24-REST-webapp/OpenEstate-IS24-REST-webapp-0.4-SNAPSHOT.war`
         is the web archive with the complete web application.
-    -   `OpenEstate-IS24-REST-webapp/OpenEstate-IS24-REST-webapp-0.3-javadoc.jar`
+    -   `OpenEstate-IS24-REST-webapp/OpenEstate-IS24-REST-webapp-0.4-SNAPSHOT-javadoc.jar`
         contains javadocs of the web application.
-    -   `OpenEstate-IS24-REST-webapp/OpenEstate-IS24-REST-webapp-0.3-sources.jar`
+    -   `OpenEstate-IS24-REST-webapp/OpenEstate-IS24-REST-webapp-0.4-SNAPSHOT-sources.jar`
         contains sources of the web application.
 
 -   `3rdparty` folder
@@ -100,7 +100,7 @@ Add dependencies to your application
 ------------------------------------
 
 At least you need to add
-`OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.3.jar` and
+`OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.4-SNAPSHOT.jar` and
 `OpenEstate-IS24-REST/lib/*.jar` to the dependencies of your application.
 
 In addition you can add one of the following addons:
@@ -108,14 +108,14 @@ In addition you can add one of the following addons:
 -   If you want to use
     [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/),
     you also need to add
-    `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.3.jar` and
+    `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.4-SNAPSHOT.jar` and
     `OpenEstate-IS24-REST-hc42/lib/*.jar` to the dependencies of your
     application.
 
 -   If you want to use
     [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/),
     you also need to add
-    `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.3.jar` and
+    `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.4-SNAPSHOT.jar` and
     `OpenEstate-IS24-REST-hc43/lib/*.jar` to the dependencies of your
     application.
 

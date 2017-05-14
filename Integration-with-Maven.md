@@ -39,7 +39,7 @@ Add the following dependency to your project's `pom.xml` at minimum:
 <dependency>
   <groupId>org.openestate.is24</groupId>
   <artifactId>OpenEstate-IS24-REST</artifactId>
-  <version>0.4-SNAPSHOT</version>
+  <version>0.3.3</version>
 </dependency>
 ```
 
@@ -51,7 +51,7 @@ for HTTP communication, you also need the following dependency in your project's
 <dependency>
   <groupId>org.openestate.is24</groupId>
   <artifactId>OpenEstate-IS24-REST-hc42</artifactId>
-  <version>0.4-SNAPSHOT</version>
+  <version>0.3.3</version>
 </dependency>
 ```
 
@@ -63,7 +63,7 @@ for HTTP communication, you also need the following dependency in your project's
 <dependency>
   <groupId>org.openestate.is24</groupId>
   <artifactId>OpenEstate-IS24-REST-hc43</artifactId>
-  <version>0.4-SNAPSHOT</version>
+  <version>0.3.3</version>
 </dependency>
 ```
 

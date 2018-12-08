@@ -43,11 +43,11 @@ Add dependencies to your application
 ------------------------------------
 
 At least you need to add
-`lib/OpenEstate-IS24-REST-Core-0.5-SNAPSHOT.jar` and possibly required 3rd party
+`lib/OpenEstate-IS24-REST-Core-0.5.jar` and possibly required 3rd party
 libraries from `lib/3rdparty` to the dependencies of your application.
 
-In addition you might add `lib/OpenEstate-IS24-REST-HC42-0.5-SNAPSHOT.jar` or
-`lib/OpenEstate-IS24-REST-HC43-0.5-SNAPSHOT.jar` in order to support certain
+In addition you might add `lib/OpenEstate-IS24-REST-HC42-0.5.jar` or
+`lib/OpenEstate-IS24-REST-HC43-0.5.jar` in order to support certain
 versions of the [Apache HttpClient](http://hc.apache.org/).
 
 

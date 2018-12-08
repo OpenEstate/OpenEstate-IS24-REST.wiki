@@ -84,7 +84,7 @@ public class XmlWritingExample
 ```
 
 (extracted from
-[XmlWritingExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/XmlWritingExample.java))
+[XmlWritingExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.5/Examples/src/main/java/org/openestate/is24/restapi/examples/XmlWritingExample.java))
 
 
 Reading XML into a JAXB object
@@ -181,4 +181,4 @@ public class XmlReadingExample
 ```
 
 (extracted from
-[XmlReadingExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/XmlReadingExample.java))
+[XmlReadingExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.5/Examples/src/main/java/org/openestate/is24/restapi/examples/XmlReadingExample.java))

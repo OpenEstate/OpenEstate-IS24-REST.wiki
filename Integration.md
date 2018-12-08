@@ -16,83 +16,26 @@ we're providing a package, that contains all necessary files to work with
 After you've extracted the release package, you can find the following files and
 folders:
 
--   `OpenEstate-IS24-REST` folder
-    contains the core library.
-    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.4.jar`
-        is the compiled core library.
-    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.4-javadoc.jar`
-        contains javadocs of the core library.
-    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.4-sources.jar`
-        contains sources of the core library.
-    -   `OpenEstate-IS24-REST/lib` folder
-        contains dependencies for the core library.
+-   The `docs` folder contains the documentation files of *OpenEstate-IS24-REST*
+    in Markdown format.
 
--   `OpenEstate-IS24-REST-examples` folder
-    contains the library with usage examples.
-    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-examples-0.4.jar`
-        is the compiled examples library.
-    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-examples-0.4-javadoc.jar`
-        contains javadocs of the examples library.
-    -   `OpenEstate-IS24-REST/OpenEstate-IS24-REST-examples-0.4-sources.jar`
-        contains sources of the examples library.
+-   The `docs/javadoc` subfolder contains the API documentation of all
+    *OpenEstate-IS24-REST* components in HTML format.
 
--   `OpenEstate-IS24-REST-hc42` folder
-    contains the addon library for
-    [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/).
-    -   `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.4.jar`
-        is the compiled addon library.
-    -   `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.4-javadoc.jar`
-        contains javadocs of the addon library.
-    -   `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.4-sources.jar`
-        contains sources of the addon library.
-    -   `OpenEstate-IS24-REST-hc42/lib` folder
-        contains dependencies for the addon library.
+-   The `lib` folder contains the JAR and WAR files of *OpenEstate-IS24-REST*.
 
--   `OpenEstate-IS24-REST-hc43` folder
-    contains the addon library for
-    [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/).
-    -   `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.4.jar`
-        is the compiled addon library.
-    -   `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.4-javadoc.jar`
-        contains javadocs of the addon library.
-    -   `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.4-sources.jar`
-        contains sources of the addon library.
-    -   `OpenEstate-IS24-REST-hc43/lib` folder
-        contains dependencies for the addon library.
+-   The `lib/3rdparty` subfolder contains the JAR files of 3rd party
+    dependencies.
 
--   `OpenEstate-IS24-REST-webapp` folder
-    contains the example web application.
-    -   `OpenEstate-IS24-REST-webapp/OpenEstate-IS24-REST-webapp-0.4.war`
-        is the web archive with the complete web application.
-    -   `OpenEstate-IS24-REST-webapp/OpenEstate-IS24-REST-webapp-0.4-javadoc.jar`
-        contains javadocs of the web application.
-    -   `OpenEstate-IS24-REST-webapp/OpenEstate-IS24-REST-webapp-0.4-sources.jar`
-        contains sources of the web application.
+-   `CHANGELOG.md` contains the changelog of this project.
 
--   `3rdparty` folder
-    contains sources, javadocs and license texts of third party libraries.
+-   `CONTRIBUTING.md` contains notes about how to contribute to this project.
 
--   `docs` folder
-    contains documentations from the
-    [project wiki](https://github.com/OpenEstate/OpenEstate-IS24-REST/wiki).
+-   `LICENSE.txt` contains the license text.
 
--   `javadoc` folder
-    contains generated javadoc for the complete library.
+-   `README.md` contains the project readme.
 
--   `xsd` folder
-    contains XML schemas, that were used to generate JAXB classes in the core library.
-
--   `CONTRIBUTING.md`
-    contains notes about how to contribute to this project.
-
--   `LICENSE.txt`
-    contains the license text.
-
--   `README.md`
-    contains the project readme.
-
--   `TERMS-IS24.md`
-    contains a copy of the
+-   `TERMS-IS24.md` contains a copy of the
     [terms of use by IS24](http://api.immobilienscout24.de/terms-of-use.html).
 
 
@@ -100,24 +43,12 @@ Add dependencies to your application
 ------------------------------------
 
 At least you need to add
-`OpenEstate-IS24-REST/OpenEstate-IS24-REST-0.4.jar` and
-`OpenEstate-IS24-REST/lib/*.jar` to the dependencies of your application.
+`lib/OpenEstate-IS24-REST-Core-0.5.jar` and possibly required 3rd party
+libraries from `lib/3rdparty` to the dependencies of your application.
 
-In addition you can add one of the following addons:
-
--   If you want to use
-    [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/),
-    you also need to add
-    `OpenEstate-IS24-REST-hc42/OpenEstate-IS24-REST-hc42-0.4.jar` and
-    `OpenEstate-IS24-REST-hc42/lib/*.jar` to the dependencies of your
-    application.
-
--   If you want to use
-    [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/),
-    you also need to add
-    `OpenEstate-IS24-REST-hc43/OpenEstate-IS24-REST-hc43-0.4.jar` and
-    `OpenEstate-IS24-REST-hc43/lib/*.jar` to the dependencies of your
-    application.
+In addition you might add `lib/OpenEstate-IS24-REST-HC42-0.5.jar` or
+`lib/OpenEstate-IS24-REST-HC43-0.5.jar` in order to support certain
+versions of the [Apache HttpClient](http://hc.apache.org/).
 
 
 Happy coding

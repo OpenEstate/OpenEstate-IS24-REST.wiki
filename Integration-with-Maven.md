@@ -38,32 +38,32 @@ Add the following dependency to your project's `pom.xml` at minimum:
 ```xml
 <dependency>
   <groupId>org.openestate.is24</groupId>
-  <artifactId>OpenEstate-IS24-REST</artifactId>
-  <version>0.4</version>
+  <artifactId>OpenEstate-IS24-REST-Core</artifactId>
+  <version>0.5</version>
 </dependency>
 ```
 
-In order to use [Apache HttpComponents 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/)
+In order to use [Apache HttpClient 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/)
 for HTTP communication, you also need the following dependency in your project's
 `pom.xml`:
 
 ```xml
 <dependency>
   <groupId>org.openestate.is24</groupId>
-  <artifactId>OpenEstate-IS24-REST-hc42</artifactId>
-  <version>0.4</version>
+  <artifactId>OpenEstate-IS24-REST-HC42</artifactId>
+  <version>0.5</version>
 </dependency>
 ```
 
-In order to use [Apache HttpComponents 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/)
-for HTTP communication, you also need the following dependency in your project's
-`pom.xml`:
+In order to use [Apache HttpClient 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/)
+(or later) for HTTP communication, you also need the following dependency in
+your project's `pom.xml`:
 
 ```xml
 <dependency>
   <groupId>org.openestate.is24</groupId>
-  <artifactId>OpenEstate-IS24-REST-hc43</artifactId>
-  <version>0.4</version>
+  <artifactId>OpenEstate-IS24-REST-HC43</artifactId>
+  <version>0.5</version>
 </dependency>
 ```
 

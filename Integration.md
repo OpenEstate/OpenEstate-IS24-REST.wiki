@@ -2,7 +2,7 @@ Integration
 ===========
 
 The following page describes how to integrate *OpenEstate-IS24-REST* into your
-Java application. If you're using [Maven](http://maven.apache.org/), please
+Java application. If you're using [Maven](https://maven.apache.org/), please
 follow the advices for [[Integration with Maven]].
 
 
@@ -36,7 +36,7 @@ folders:
 -   `README.md` contains the project readme.
 
 -   `TERMS-IS24.md` contains a copy of the
-    [terms of use by IS24](http://api.immobilienscout24.de/terms-of-use.html).
+    [terms of use by IS24](https://api.immobilienscout24.de/terms-of-use.html).
 
 
 Add dependencies to your application
@@ -48,7 +48,7 @@ libraries from `lib/3rdparty` to the dependencies of your application.
 
 In addition you might add `lib/OpenEstate-IS24-REST-HC42-0.6-SNAPSHOT.jar` or
 `lib/OpenEstate-IS24-REST-HC43-0.6-SNAPSHOT.jar` in order to support certain
-versions of the [Apache HttpClient](http://hc.apache.org/).
+versions of the [Apache HttpClient](https://hc.apache.org/).
 
 
 Happy coding

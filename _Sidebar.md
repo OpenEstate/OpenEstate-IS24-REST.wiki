@@ -1,3 +1,3 @@
-* [Documentations](https://github.com/OpenEstate/OpenEstate-IS24-REST/wiki)
-* [Javadocs](http://manual.openestate.org/OpenEstate-IS24-REST/)
-* [OpenEstate.org](http://openestate.org/)
+* [Project documentation](https://github.com/OpenEstate/OpenEstate-IS24-REST/wiki)
+* [API documentation](https://media.openestate.org/apidocs/OpenEstate-IS24-REST/)
+* [OpenEstate.org](https://openestate.org/)

@@ -2,14 +2,14 @@ Integration with Maven
 ======================
 
 The following page describes how to integrate *OpenEstate-IS24-REST* into your
-[Maven](http://maven.apache.org/) project.
+[Maven](https://maven.apache.org/) project.
 
 
 Register the repository
 -----------------------
 
 Every **stable release** of *OpenEstate-IS24-REST* is published at the
-[Maven Central Repository](http://search.maven.org/#search|ga|1|org.openestate.is24).
+[Maven Central Repository](https://search.maven.org/#search|ga|1|org.openestate.is24).
 Therefore you don't need to configure any repositories in your Maven settings.
 
 In order to get latest **development snapshots** of *OpenEstate-IS24-REST*, you
@@ -43,7 +43,7 @@ Add the following dependency to your project's `pom.xml` at minimum:
 </dependency>
 ```
 
-In order to use [Apache HttpClient 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/)
+In order to use [Apache HttpClient 4.2](https://hc.apache.org/httpcomponents-client-4.2.x/)
 for HTTP communication, you also need the following dependency in your project's
 `pom.xml`:
 
@@ -55,7 +55,7 @@ for HTTP communication, you also need the following dependency in your project's
 </dependency>
 ```
 
-In order to use [Apache HttpClient 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/)
+In order to use [Apache HttpClient 4.3](https://hc.apache.org/httpcomponents-client-4.3.x/)
 (or later) for HTTP communication, you also need the following dependency in
 your project's `pom.xml`:
 

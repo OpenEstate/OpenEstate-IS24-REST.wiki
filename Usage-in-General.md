@@ -39,7 +39,7 @@ public class DefaultClientExample
 [DefaultClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.5/Examples/src/main/java/org/openestate/is24/restapi/examples/DefaultClientExample.java))
 
 
-### Create client for [Apache HttpClient 4.2](http://hc.apache.org/httpcomponents-client-4.2.x/)
+### Create client for [Apache HttpClient 4.2](https://hc.apache.org/httpcomponents-client-4.2.x/)
 
 ```java
 import org.openestate.is24.restapi.AbstractClient;
@@ -65,7 +65,7 @@ public class HttpComponents42ClientExample
 [HttpComponents42ClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.5/Examples/src/main/java/org/openestate/is24/restapi/examples/HttpComponents42ClientExample.java))
 
 
-### Create the client for [Apache HttpClient 4.3](http://hc.apache.org/httpcomponents-client-4.3.x/) (or later):
+### Create the client for [Apache HttpClient 4.3](https://hc.apache.org/httpcomponents-client-4.3.x/) (or later):
 
 ```java
 import org.openestate.is24.restapi.AbstractClient;

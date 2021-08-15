@@ -7,8 +7,7 @@ The following page shows some examples how to deal with XML and JAXB classes.
 Writing a JAXB object into XML
 ------------------------------
 
-The following example class creates a random contact person and real estate and
-writes its data into a temporary XML file.
+The following example class creates a random contact person and real estate and writes its data into a temporary XML file.
 
 ```java
 import java.io.File;
@@ -83,16 +82,13 @@ public class XmlWritingExample
 }
 ```
 
-(extracted from
-[XmlWritingExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.5/Examples/src/main/java/org/openestate/is24/restapi/examples/XmlWritingExample.java))
+(extracted from [XmlWritingExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.6/Examples/src/main/java/org/openestate/is24/restapi/examples/XmlWritingExample.java))
 
 
 Reading XML into a JAXB object
 ------------------------------
 
-The following example class takes one or more XML files from the command line
-arguments, parses the provided XML files into JAXB objects and writes the
-JAXB objects back into a XML string, that is finally written to the console.
+The following example class takes one or more XML files from the command line arguments, parses the provided XML files into JAXB objects and writes the JAXB objects back into a XML string, that is finally written to the console.
 
 
 ```java
@@ -180,5 +176,4 @@ public class XmlReadingExample
 }
 ```
 
-(extracted from
-[XmlReadingExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.5/Examples/src/main/java/org/openestate/is24/restapi/examples/XmlReadingExample.java))
+(extracted from [XmlReadingExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.6/Examples/src/main/java/org/openestate/is24/restapi/examples/XmlReadingExample.java))

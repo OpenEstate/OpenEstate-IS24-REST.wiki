@@ -1,16 +1,13 @@
 Usage of the Import/Export-API
 ==============================
 
-The following page shows some examples how to use the
-[Import/Export-API](https://api.immobilienscout24.de/our-apis/import-export.html).
-Beforehand you should take a look at the [[general examples|Usage-in-General]].
+The following page shows some examples how to use the [Import/Export-API](https://api.immobilienscout24.de/our-apis/import-export.html). Beforehand you should take a look at the [[general examples|Usage-in-General]].
 
 
 Download a list of real estates
 -------------------------------
 
-The following example illustrates the export of all real estates, that are
-available through the Webservice.
+The following example illustrates the export of all real estates, that are available through the Webservice.
 
 
 ```java
@@ -89,8 +86,7 @@ public class DownloadRealEstateListExample
 }
 ```
 
-(extracted from
-[DownloadRealEstateListExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/DownloadRealEstateListExample.java))
+(extracted from [DownloadRealEstateListExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/DownloadRealEstateListExample.java))
 
 
 Download a single real estate
@@ -207,16 +203,13 @@ public class DownloadRealEstateExample
 }
 ```
 
-(extracted from
-[DownloadRealEstateExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/DownloadRealEstateExample.java))
+(extracted from [DownloadRealEstateExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/DownloadRealEstateExample.java))
 
 
 Upload a real estate
 --------------------
 
-The following example illustrates the upload of a single real estate to the
-Webservice through the low level methods (see
-[`ImportExport.java`](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Core/src/main/java/org/openestate/is24/restapi/ImportExport.java)).
+The following example illustrates the upload of a single real estate to the Webservice through the low level methods (see [`ImportExport.java`](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Core/src/main/java/org/openestate/is24/restapi/ImportExport.java)).
 
 ```java
 import java.io.IOException;
@@ -372,17 +365,13 @@ public class UploadRealEstateExample
 }
 ```
 
-(extracted from
-[UploadRealEstateExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/UploadRealEstateExample.java))
+(extracted from [UploadRealEstateExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/UploadRealEstateExample.java))
 
 
 Bulk upload of multiple real estates and contacts
 -------------------------------------------------
 
-The following example illustrates a bulk upload of multiple real estates and
-contact persons through the high level methods (see
-[`ExportPool.java`](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Core/src/main/java/org/openestate/is24/restapi/utils/ExportPool.java) and
-[`ExportHandler.java`](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Core/src/main/java/org/openestate/is24/restapi/utils/ExportHandler.java)).
+The following example illustrates a bulk upload of multiple real estates and contact persons through the high level methods (see [`ExportPool.java`](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Core/src/main/java/org/openestate/is24/restapi/utils/ExportPool.java) and [`ExportHandler.java`](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Core/src/main/java/org/openestate/is24/restapi/utils/ExportHandler.java)).
 
 ```java
 import java.io.IOException;
@@ -519,5 +508,4 @@ public class BulkUploadExample
 }
 ```
 
-(extracted from
-[BulkUploadExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/BulkUploadExample.java))
+(extracted from [BulkUploadExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/BulkUploadExample.java))

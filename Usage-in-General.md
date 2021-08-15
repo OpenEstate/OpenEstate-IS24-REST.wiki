@@ -1,16 +1,13 @@
 Notes about general usage
 =========================
 
-The following page shows some general examples how to connect and authorize at
-the Webservice. Besides this you can find further examples at the
-[[Import/Export API usage page|Usage-of-Import-Export-API]].
+The following page shows some general examples how to connect and authorize at the Webservice. Besides this you can find further examples at the [[Import/Export API usage page|Usage-of-Import-Export-API]].
 
 
 Create a client instance
 ------------------------
 
-In the first step, you need to create a client, that communicates with the
-Webservice.
+In the first step, you need to create a client, that communicates with the Webservice.
 
 
 ### Create default client
@@ -35,41 +32,14 @@ public class DefaultClientExample
 }
 ```
 
-(extracted from
-[DefaultClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/DefaultClientExample.java))
+(extracted from [DefaultClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/DefaultClientExample.java))
 
 
-### Create client for [Apache HttpClient 4.2](https://hc.apache.org/httpcomponents-client-4.2.x/)
-
-```java
-import org.openestate.is24.restapi.AbstractClient;
-import org.openestate.is24.restapi.hc42.HttpComponents42Client;
-
-public class HttpComponents42ClientExample
-{
-  final static String WEBSERVICE_URL = AbstractClient.LIVE_API;
-  final static String CONSUMER_KEY = "my consumer key";
-  final static String CONSUMER_SECRET = "my consumer secret";
-
-  public static void main( String[] args )
-  {
-    AbstractClient client = new HttpComponents42Client(
-      WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
-
-    // do something useful with the client
-  }
-}
-```
-
-(extracted from
-[HttpComponents42ClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/HttpComponents42ClientExample.java))
-
-
-### Create the client for [Apache HttpClient 4.3](https://hc.apache.org/httpcomponents-client-4.3.x/) (or later):
+### Create the client for [Apache HttpClient 4.5](https://hc.apache.org/httpcomponents-client-4.5.x/):
 
 ```java
 import org.openestate.is24.restapi.AbstractClient;
-import org.openestate.is24.restapi.hc43.HttpComponents43Client;
+import org.openestate.is24.restapi.hc4.HttpComponents4Client;
 
 public class HttpComponents43ClientExample
 {
@@ -79,7 +49,7 @@ public class HttpComponents43ClientExample
 
   public static void main( String[] args )
   {
-    AbstractClient client = new HttpComponents43Client(
+    AbstractClient client = new HttpComponents4Client(
       WEBSERVICE_URL, CONSUMER_KEY, CONSUMER_SECRET );
 
     // do something useful with the client
@@ -87,16 +57,13 @@ public class HttpComponents43ClientExample
 }
 ```
 
-(extracted from
-[HttpComponents43ClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/HttpComponents43ClientExample.java))
+(extracted from [HttpComponents4ClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/HttpComponents4ClientExample.java))
 
 
 Create access token on first use
 --------------------------------
 
-Before the client can connect to an agency account at IS24, the owner of the
-agency needs to grant access to his data. Therefore an access token must be
-created on the first connection.
+Before the client can connect to an agency account at IS24, the owner of the agency needs to grant access to his data. Therefore an access token must be created on the first connection.
 
 ```java
 import java.io.BufferedReader;
@@ -136,30 +103,19 @@ public class VerificationExample
 }
 ```
 
-(extracted from
-[VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
+(extracted from [VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
 
-The Webservice responds to `client.fetchVerification( CALLBACK_URL )` with a
-unique URL, that the user must open in his web-browser. In the web-browser the
-user must enter his login credentials from IS24 (if he is not already logged
-in). Afterwards he is asked to grant access to your application.
+The Webservice responds to `client.fetchVerification( CALLBACK_URL )` with a unique URL, that the user must open in his web-browser. In the web-browser the user must enter his login credentials from IS24 (if he is not already logged in). Afterwards he is asked to grant access to your application.
 
-After access was granted or denied by the user, the web browser is redirected to
-the URL, that was provided as `CALLBACK_URL`. IS24 appends the following
-parameters to the redirection URL:
+After access was granted or denied by the user, the web browser is redirected to the URL, that was provided as `CALLBACK_URL`. IS24 appends the following parameters to the redirection URL:
 
--   The parameter `state` contains the value `authorized`, if the user has
-    granted access.
--   The parameter `oauth_verifier` contains the verification code, if the user
-    has granted access.
+-   The parameter `state` contains the value `authorized`, if the user has granted access.
+-   The parameter `oauth_verifier` contains the verification code, if the user has granted access.
 -   The parameter `oauth_token` contains the token of the verification process.
 
-You can find an example PHP script, that handles those callbacks from IS24 and
-shows the verification code to the user at
-[etc/php/is24-callback.php](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/etc/php/is24-callback.php).
+You can find an example PHP script, that handles those callbacks from IS24 and shows the verification code to the user at [etc/php/is24-callback.php](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/etc/php/is24-callback.php).
 
-After the user finished the verification process in his web browser and received
-a verification code, the application can access the Webservice like that:
+After the user finished the verification process in his web browser and received a verification code, the application can access the Webservice like that:
 
 ```java
 import java.io.BufferedReader;
@@ -228,21 +184,15 @@ public class VerificationExample
 }
 ```
 
-(extracted from
-[VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
+(extracted from [VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
 
-The call of `client.fetchVerification( v, verificationCode )` returns an
-**access token** and **access secret** for the user and his agency account.
-These values can be used for future connections with the Webservice for the user
-/ agency. You should store these values at a safe place in your application.
+The call of `client.fetchVerification( v, verificationCode )` returns an **access token** and **access secret** for the user and his agency account. These values can be used for future connections with the Webservice for the user / agency. You should store these values at a safe place in your application.
 
 
 Connect with an access token
 ----------------------------
 
-After the verification process was finished for a user / agency, you should have
-an **access token** and **access secret**. These values can be used for any
-connections in the future for that certain user / agency.
+After the verification process was finished for a user / agency, you should have an **access token** and **access secret**. These values can be used for any connections in the future for that certain user / agency.
 
 ```java
 import oauth.signpost.exception.OAuthException;
@@ -277,5 +227,4 @@ public class AuthorizationExample
 }
 ```
 
-(extracted from
-[AuthorizationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/AuthorizationExample.java))
+(extracted from [AuthorizationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/AuthorizationExample.java))

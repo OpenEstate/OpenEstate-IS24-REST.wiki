@@ -36,9 +36,9 @@ After you've extracted the release package, you can find the following files and
 Add dependencies to your application
 ------------------------------------
 
-At least you need to add `lib/OpenEstate-IS24-REST-Core-0.6.jar` and possibly required 3rd party libraries from `lib/3rdparty` to the dependencies of your application.
+At least you need to add `lib/OpenEstate-IS24-REST-Core-0.7-SNAPSHOT.jar` and possibly required 3rd party libraries from `lib/3rdparty` to the dependencies of your application.
 
-In addition you might add `lib/OpenEstate-IS24-REST-HC4-0.6.jar` in order to use [Apache HttpClient](https://hc.apache.org/).
+In addition you might add `lib/OpenEstate-IS24-REST-HC4-0.7-SNAPSHOT.jar` in order to use [Apache HttpClient](https://hc.apache.org/).
 
 
 Happy coding

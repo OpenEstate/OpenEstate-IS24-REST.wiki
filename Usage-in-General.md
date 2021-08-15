@@ -32,7 +32,7 @@ public class DefaultClientExample
 }
 ```
 
-(extracted from [DefaultClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.6/Examples/src/main/java/org/openestate/is24/restapi/examples/DefaultClientExample.java))
+(extracted from [DefaultClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/DefaultClientExample.java))
 
 
 ### Create the client for [Apache HttpClient 4.5](https://hc.apache.org/httpcomponents-client-4.5.x/):
@@ -57,7 +57,7 @@ public class HttpComponents43ClientExample
 }
 ```
 
-(extracted from [HttpComponents4ClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.6/Examples/src/main/java/org/openestate/is24/restapi/examples/HttpComponents4ClientExample.java))
+(extracted from [HttpComponents4ClientExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/HttpComponents4ClientExample.java))
 
 
 Create access token on first use
@@ -103,7 +103,7 @@ public class VerificationExample
 }
 ```
 
-(extracted from [VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.6/Examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
+(extracted from [VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
 
 The Webservice responds to `client.fetchVerification( CALLBACK_URL )` with a unique URL, that the user must open in his web-browser. In the web-browser the user must enter his login credentials from IS24 (if he is not already logged in). Afterwards he is asked to grant access to your application.
 
@@ -113,7 +113,7 @@ After access was granted or denied by the user, the web browser is redirected to
 -   The parameter `oauth_verifier` contains the verification code, if the user has granted access.
 -   The parameter `oauth_token` contains the token of the verification process.
 
-You can find an example PHP script, that handles those callbacks from IS24 and shows the verification code to the user at [etc/php/is24-callback.php](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.6/etc/php/is24-callback.php).
+You can find an example PHP script, that handles those callbacks from IS24 and shows the verification code to the user at [etc/php/is24-callback.php](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/etc/php/is24-callback.php).
 
 After the user finished the verification process in his web browser and received a verification code, the application can access the Webservice like that:
 
@@ -184,7 +184,7 @@ public class VerificationExample
 }
 ```
 
-(extracted from [VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.6/Examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
+(extracted from [VerificationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/VerificationExample.java))
 
 The call of `client.fetchVerification( v, verificationCode )` returns an **access token** and **access secret** for the user and his agency account. These values can be used for future connections with the Webservice for the user / agency. You should store these values at a safe place in your application.
 
@@ -227,4 +227,4 @@ public class AuthorizationExample
 }
 ```
 
-(extracted from [AuthorizationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/v0.6/Examples/src/main/java/org/openestate/is24/restapi/examples/AuthorizationExample.java))
+(extracted from [AuthorizationExample.java](https://github.com/OpenEstate/OpenEstate-IS24-REST/blob/develop/Examples/src/main/java/org/openestate/is24/restapi/examples/AuthorizationExample.java))

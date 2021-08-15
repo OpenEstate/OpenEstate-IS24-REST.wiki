@@ -35,7 +35,7 @@ Add the following dependency to your project's `pom.xml` at minimum:
 <dependency>
   <groupId>org.openestate.is24</groupId>
   <artifactId>OpenEstate-IS24-REST-Core</artifactId>
-  <version>0.6-SNAPSHOT</version>
+  <version>0.6</version>
 </dependency>
 ```
 
@@ -45,7 +45,7 @@ In order to use [Apache HttpClient 4.5](https://hc.apache.org/httpcomponents-cli
 <dependency>
   <groupId>org.openestate.is24</groupId>
   <artifactId>OpenEstate-IS24-REST-HC4</artifactId>
-  <version>0.6-SNAPSHOT</version>
+  <version>0.6</version>
 </dependency>
 ```
 
